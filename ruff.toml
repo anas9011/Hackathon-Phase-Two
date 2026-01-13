@@ -1,0 +1,41 @@
+# Ruff configuration for Phase I CLI Todo Application
+
+# Target Python 3.11+
+target-version = "py311"
+
+# Line length to match Black
+line-length = 100
+
+# Enable specific rule sets
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort (import sorting)
+    "W",   # pycodestyle warnings
+    "UP",  # pyupgrade
+]
+
+# Ignore specific rules if needed
+ignore = []
+
+# Exclude directories
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "__pycache__",
+    "dist",
+    "build",
+    "*.egg-info",
+]
+
+# Allow autofix for all enabled rules
+fix = true
+
+# Show fixes in output
+show-fixes = true
+
+[per-file-ignores]
+# Test files can use assertions and relative imports
+"tests/**/*.py" = ["S101"]
